@@ -1,0 +1,45 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = "_LayoutBlank";
+    ViewData["Title"] = "Thống Kê";
+}
+<div class="login-box">
+    <div class="card">
+        <div class="card-body login-card-body">
+            <div class="login-logo text-center mb-3">
+                <img src="~/img/Logo_BVCTCH_RM.png" alt="AdminLTE Logo" class="brand-image img-circle w-50"
+                     style="opacity: .8">
+            </div>
+            <h3 class="login-box-msg">@ViewData["Title"]</h3>
+            <p class="login-box-msg">Nhập vào tài khoản nhân viên</p>
+            <form method="post" id="frmLogin" enctype="multipart/form-data" asp-controller="Login" asp-action="Index">
+                @if (ViewBag.ErrorMessage != null)
+                {
+                    <p class="alert alert-danger" role="alert">@ViewBag.ErrorMessage</p>
+                }
+                @Html.AntiForgeryToken()
+                <div class="input-group mb-3">
+                    <input type="text" class="form-control" placeholder="Mã nhân viên" name="MaNhanVien" required>
+                    <div class="input-group-append">
+                        <div class="input-group-text">
+                            <span class="fas fa-user"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="input-group mb-3">
+                    <input type="password" class="form-control" placeholder="Mật khẩu" name="MatKhau" required>
+                    <div class="input-group-append">
+                        <div class="input-group-text">
+                            <span class="fas fa-lock"></span>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Đăng nhập</button>
+            </form>
+            <p class="login-box-msg mt-3">Created By IT_BVCTCH Team &copy;2024</p>
+        </div>
+
+    </div>
+</div>

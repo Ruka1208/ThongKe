@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="format-detection" content="telephone=no">
+
+    <title>Bệnh viện Chấn Thương Chỉnh Hình TP HCM</title>
+    <link rel="icon" type="image/x-icon" href="~/favicon.png">
+    <meta name="title" content="Bệnh viện Chấn Thương Chỉnh Hình TP HCM">
+    <meta name="description" content="BV CTCH - Trang tra cứu thông tin">
+    <meta property="og:image" content="http://tkyc.bvctch.vn/newbanner.png">
+    <link rel="manifest" href="~/manifest.json" />
+
+    <!-- Apple Icon -->
+    <link rel="apple-touch-icon" href="~/apple-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Thống kê">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <link href="~/images/splashscreens/iphone5_splash.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2)" rel="apple-touch-startup-image" />
+    <link href="~/images/splashscreens/iphone6_splash.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" rel="apple-touch-startup-image" />
+    <link href="~/images/splashscreens/iphoneplus_splash.png" media="(device-width: 621px) and (device-height: 1104px) and (-webkit-device-pixel-ratio: 3)" rel="apple-touch-startup-image" />
+    <link href="~/images/splashscreens/iphonex_splash.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)" rel="apple-touch-startup-image" />
+    <link href="~/images/splashscreens/iphonexr_splash.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)" rel="apple-touch-startup-image" />
+    <link href="~/images/splashscreens/iphonexsmax_splash.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3)" rel="apple-touch-startup-image" />
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="~/plugins/fontawesome-free/css/all.min.css">
+    <!-- Tempusdominus Bbootstrap 4 -->
+    <link rel="stylesheet" href="~/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
+    <!-- Theme style -->
+    <link rel="stylesheet" href="~/dist/css/adminlte.min.css">
+    @RenderSection("header", false)
+    <!-- my css -->
+    <link rel="stylesheet" href="~/dist/css/custom.css">
+</head>
+<body class="hold-transition login-page">
+    @RenderBody()
+    <!-- REQUIRED SCRIPTS -->
+    <!-- jQuery -->
+    <script src="~/plugins/jquery/jquery.min.js"></script>
+    <!-- Bootstrap 4 -->
+    <script src="~/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <!-- Select2 -->
+    @*<script src="~/plugins/select2/js/select2.full.min.js"></script>*@
+    <!-- Bootstrap4 Duallistbox -->
+    @*<script src="~/plugins/bootstrap4-duallistbox/jquery.bootstrap-duallistbox.min.js"></script>*@
+    <!-- InputMask -->
+    <script src="~/plugins/moment/moment.min.js"></script>
+    @*<script src="~/plugins/inputmask/min/jquery.inputmask.bundle.min.js"></script>*@
+    <!-- date-range-picker -->
+    @*<script src="~/plugins/daterangepicker/daterangepicker.js"></script>*@
+    <!-- bootstrap color picker -->
+    @*<script src="~/plugins/bootstrap-colorpicker/js/bootstrap-colorpicker.min.js"></script>*@
+    <!-- Tempusdominus Bootstrap 4 -->
+    <script src="~/plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
+    <!-- Bootstrap Switch -->
+    @*<script src="~/plugins/bootstrap-switch/js/bootstrap-switch.min.js"></script>*@
+
+    <!-- AdminLTE App -->
+    <script src="~/dist/js/adminlte.min.js"></script>
+
+
+    @RenderSection("Scripts", required: false)
+    <script src="~/dist/js/custom.js"></script>
+</body>
+</html>

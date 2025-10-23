@@ -1,0 +1,155 @@
+﻿@using System.Security.Claims;
+@{
+    ClaimsPrincipal currentUser = this.User;
+    string MaNhanVien = (currentUser.Identity.IsAuthenticated == false ? string.Empty : currentUser.FindFirst(ClaimTypes.NameIdentifier).Value);
+    var controller = ViewContext.RouteData.Values["Controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["Action"]?.ToString();
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">   
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BVCTCH</title>
+    <link rel="icon" type="image/x-icon" href="~/img/Logo_BVCTCH_RM.png">
+    <meta name="title" content="Bệnh viện Chấn Thương Chỉnh Hình TP HCM">
+    <meta name="description" content="BV CTCH - Trang tra cứu thông tin">
+    <meta property="og:image" content="http://tkyc.bvctch.vn/newbanner.png">
+
+    <link rel="stylesheet" href="~/plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="~/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
+    <link rel="stylesheet" href="~/plugins/icheck-bootstrap/icheck-bootstrap.min.css">
+    <link rel="stylesheet" href="~/plugins/jqvmap/jqvmap.min.css">
+    <link rel="stylesheet" href="~/dist/css/adminlte.min.css">
+    <link rel="stylesheet" href="~/plugins/overlayScrollbars/css/OverlayScrollbars.min.css">
+    <link rel="stylesheet" href="~/plugins/daterangepicker/daterangepicker.css">
+    <link rel="stylesheet" href="~/plugins/summernote/summernote-bs4.min.css">
+    <link rel="stylesheet" href="~/css//site.css">
+</head>
+<body class="hold-transition sidebar-mini layout-fixed">
+    <div class="wrapper">
+
+        <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+                </li>
+            </ul>
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    @if (!string.IsNullOrEmpty(MaNhanVien))
+                    {
+                        <a href="@Url.Action("Logout", "Login")"><span class="btn btn-block btn-outline-primary btn-sm">Đăng xuất</span></a>
+                    }
+                </li>
+            </ul>
+        </nav>
+
+        <aside class="main-sidebar sidebar-dark-primary elevation-4">
+            <a href="index3.html" class="brand-link">
+                <img src="~/img/Logo_BVCTCH_RM.png" alt="AdminLTE Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
+                <span class="brand-text font-weight-light">BVCTCH</span>
+            </a>
+            <div class="sidebar">
+                <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+                    <div class="info">
+                        <a href="#" class="d-block">@MaNhanVien</a>
+                    </div>
+                </div>
+                <div class="form-inline">
+                    <div class="input-group" data-widget="sidebar-search">
+                        <input id="dateInput" class="form-control form-control-sidebar" type="date" placeholder="date" aria-label="date">
+                    </div>
+                </div>
+                <nav class="mt-2">
+                    <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+                        <li class="nav-item menu-open">
+                            <a href="#" class="nav-link active">
+                                <i class="nav-icon fas fa-tachometer-alt"></i>
+                                <p>
+                                    Thống Kê
+                                    <i class="right fas fa-angle-left"></i>
+                                </p>
+                            </a>
+                             <ul class="nav nav-treeview">
+                                <li class="nav-item">
+                                    <a asp-controller="ThongKeNgoaiTru" asp-action="PhongKham" class="nav-link @(controller == "ThongKeNgoaiTru" && action == "PhongKham" ? "active" : "")">
+                                        <i class="fas fa-hospital-alt nav-icon"></i>
+                                        <p>Phòng khám</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a asp-controller="ThongKeNgoaiTru" asp-action="Index" class="nav-link @(controller == "ThongKeNgoaiTru" && action == "Index" ? "active" : "")">
+                                        <i class="fas fa-user-md nav-icon"></i>
+                                        <p>Ngoại Trú</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a asp-controller="ThongKeNoiTru" asp-action="Index" class="nav-link @(controller == "ThongKeNoiTru" && action == "Index" ? "active" : "")">
+                                        <i class="fas fa-hospital-alt nav-icon"></i>
+                                        <p>Nội Trú</p>
+                                    </a>
+                                </li>
+                                <!-- 
+                                    <li class="nav-item">
+                                        <a asp-controller="BSPT" asp-action="SuDungYCu" class="nav-link @(controller == "BSPT" && action == "SuDungYCu" ? "active" : "")">
+                                            <i class="fas fa-tools nav-icon"></i>
+                                            <p>Y Cụ Sử Dụng</p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item"> 
+                                        <a asp-controller="BSPT" asp-action="DsYcTon" class="nav-link @(controller == "BSPT" && action == "DsYcTon" ? "active" : "")">
+                                            <i class="fas fa-boxes nav-icon"></i>
+                                            <p>Y Cụ Tồn</p>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a asp-controller="BSPT" asp-action="DsYcTonSapHet" class="nav-link @(controller == "BSPT" && action == "DsYcTonSapHet" ? "active" : "")">
+                                            <i class="fas fa-boxes nav-icon"></i>
+                                            <p>Y Cụ Tồn Quyết Định</p>
+                                        </a>
+                                    </li>
+                                -->
+                            </ul>
+                            @* <ul class="nav nav-treeview">
+                                <li class="nav-item">
+                                    <a href="#" class="nav-link active">
+                                        <i class="nav-icon fas fa-tachometer-alt"></i>
+                                        <p>
+                                            Thống Kê theo PK
+                                            <i class="right fas fa-angle-left"></i>
+                                        </p>
+                                    </a>
+                                </li>
+                            </ul> *@
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+        <div class="overlay">
+            <div align="center" class="cssload-fond">
+                <div class="cssload-container-general">
+                    <div class="cssload-internal"><div class="cssload-ballcolor cssload-ball_1"> </div></div>
+                    <div class="cssload-internal"><div class="cssload-ballcolor cssload-ball_2"> </div></div>
+                    <div class="cssload-internal"><div class="cssload-ballcolor cssload-ball_3"> </div></div>
+                    <div class="cssload-internal"><div class="cssload-ballcolor cssload-ball_4"> </div></div>
+                </div>
+            </div>
+        </div>
+        @RenderBody()
+    </div>
+</body>
+<script src="~/plugins/sparklines/sparkline.js"></script>
+<script src="~/plugins/jqvmap/jquery.vmap.min.js"></script>
+<script src="~/plugins/jqvmap/maps/jquery.vmap.usa.js"></script>
+<script src="~/plugins/jquery-knob/jquery.knob.min.js"></script>
+<script src="~/plugins/daterangepicker/daterangepicker.js"></script>
+<script src="~/plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
+<script src="~/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="~/plugins/summernote/summernote-bs4.min.js"></script>
+<script src="~/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js"></script>
+<script src="~/dist/js/adminlte.js"></script>
+<script src="~/dist/js/demo.js"></script>
+<script src="~/dist/js/pages/dashboard.js"></script>
+</html>

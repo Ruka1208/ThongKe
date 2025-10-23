@@ -1,0 +1,272 @@
+﻿@{
+    List<YCTON> listBSPT = ViewBag.listBSPT;
+    string groupActive = "checked";
+    if (ViewBag.group == "1")
+    {
+        groupActive = "";
+    }
+}
+
+<link rel="stylesheet" href="~/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
+<link rel="stylesheet" href="~/plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.1.1/css/buttons.dataTables.min.css">
+
+<script>
+    function showLoading(flag) {
+        var cOverlay = document.getElementsByClassName("overlay");
+        if (cOverlay.length > 0) { // Check if the overlay element exists
+            if (flag) {
+                cOverlay[0].style.display = "block";
+                document.body.style.overflow = 'hidden';
+            } else {
+                setTimeout(function () {
+                    cOverlay[0].style.display = "none";
+                    document.body.style.overflow = 'initial';
+                }, 100);
+            }
+        }
+    }
+
+    showLoading(true);
+</script>
+
+<div class="content-wrapper">
+    <!-- Main content -->
+    <div class="content mt-3">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-12">
+                    <section class="content-header">
+                        <div class="container-fluid">
+                            <div class="row mb-2">
+                                <div class="col-sm-4">
+                                    <h1>Danh Sách Y Cụ Tồn</h1>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="group-view-bspt float-sm-right">
+                                        <p>Xem Theo Nhóm</p>
+                                        <!-- Rounded switch -->
+                                        <label class="switch">
+                                            <input id="viewBSPTByGroup" type="checkbox" @groupActive>
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="group-view-bspt float-sm-right">
+                                        <p>Coi Danh Sách Y Cụ Dưới 60%</p>
+                                        <!-- Rounded switch -->
+                                        <label class="switch">
+                                            <input type="checkbox" id="toggleFilter">
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div><!-- /.container-fluid -->
+                    </section>
+                    <div class="card">
+                        <!-- /.card-header -->
+                        <div class="card-body">
+                            <table id="mainTable" class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Mã</th>
+                                        <th width="20%">Tên</th>
+                                        <th>Số Lượng</th>
+                                        <th>Số Lượng Tồn</th>
+                                        <th>Phần Trăm</th>
+                                        <th>Nhà Thầu</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (listBSPT != null)
+                                    {
+                                        @foreach (YCTON bspt in listBSPT)
+                                        {
+                                            string percentStr = bspt.PhanTramTonYC.TrimEnd('%');
+                                            if (decimal.TryParse(percentStr, out decimal percentValue))
+                                            {
+                                                <tr class="@(percentValue <= 60 ? "table-danger" : "")">
+                                                    <td>
+                                                        <a href="/BSPT/ChiTietYC?code=@bspt.MaThuoc" target="_blank">@bspt.MaThuoc</a>
+                                                    </td>
+                                                    <td>@bspt.TenThuoc</td>
+                                                    <td>@bspt.SL</td>
+                                                    <td>@bspt.SLT</td>
+                                                    <td>@bspt.PhanTramTonYC</td>
+                                                    <td>@bspt.NhaThau</td>
+                                                </tr>
+                                            }
+                                        }
+                                    }
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th>Mã</th>
+                                        <th>Tên</th>
+                                        <th>Số Lượng</th>
+                                        <th>Số Lượng Tồn</th>
+                                        <th>Phần Trăm</th>
+                                        <th>Nhà Thầu</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                        <!-- /.card-body -->
+                    </div>
+                </div>
+            </div>
+        </div><!-- /.container-fluid -->
+    </div>
+</div>
+<!-- /.content -->
+<script src="~/plugins/jquery/jquery.min.js"></script>
+<script src="https://cdn.datatables.net/1.11.3/js/jquery.dataTables.min.js"></script>
+<script src="~/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.1.1/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.1.1/js/buttons.bootstrap4.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.1.1/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.1.1/js/buttons.print.min.js"></script>
+<script src="~/plugins/datatables-responsive/js/dataTables.responsive.min.js"></script>
+<script src="~/plugins/datatables-responsive/js/responsive.bootstrap4.min.js"></script>
+
+<script>
+    $(function () {
+        var table = $('#mainTable').DataTable({
+            "responsive": true,
+            "columnDefs": [
+                { "responsivePriority": 1, "targets": -3 },
+                { "responsivePriority": 1, "targets": -6 },
+                { "responsivePriority": 1, "targets": -4 }
+            ],
+            "columns": [
+                { "sortable": false },
+                { "sortable": false },
+                { "sortable": true, "render": $.fn.dataTable.render.number(',', '.', 0) },
+                { "sortable": true, "render": $.fn.dataTable.render.number(',', '.', 0) },
+                { "sortable": false },
+                { "sortable": false }
+            ],
+            "autoWidth": false,
+            "language": {
+                "decimal": "",
+                "emptyTable": "No data available in table",
+                "info": "Hiển thị _START_ tới _END_ của _TOTAL_ mục",
+                "infoEmpty": "Showing 0 to 0 of 0 entries",
+                "infoFiltered": "(filtered from _MAX_ total entries)",
+                "infoPostFix": "",
+                "thousands": ",",
+                "lengthMenu": "Số lượng mỗi trang _MENU_",
+                "loadingRecords": "Loading...",
+                "processing": "Processing...",
+                "search": "Tìm:",
+                "zeroRecords": "No matching records found",
+                "paginate": {
+                    "first": "Đầu",
+                    "last": "Cuối",
+                    "next": "Tiếp",
+                    "previous": "Trước"
+                },
+                "aria": {
+                    "sortAscending": ": activate to sort column ascending",
+                    "sortDescending": ": activate to sort column descending"
+                }
+            },
+            "fnInitComplete": function () {
+                showLoading(false);
+            },
+            "pagingType": "simple_numbers",
+            "pageLength": 50,
+            "order": [[4, "desc"]],
+            "dom": '<"row"<"col-md-9"l><"col-md-3"f>><"row"<"col-md-12"B>>rt<"row"<"col-md-6"i><"col-md-6"p>>',
+
+            "buttons": [
+                {
+                    extend: 'excel',
+                    className: 'btn-success',
+                    title: 'BỆNH VIỆN CHẤN THƯƠNG CHỈNH HÌNH'
+                },
+                {
+                    extend: 'print',
+                    className: 'btn-info',
+                    title: '<div style="text-align:left; padding: 10px; font-size: 24px">' +
+                        '<div>SỞ Y TẾ THÀNH PHỐ HỒ CHÍ MINH</div>' +
+                        '<div>BỆNH VIỆN CHẤN THƯƠNG CHỈNH HÌNH</div>' +
+                        '</div>',
+                    customize: function (win) {
+                        $(win.document.body).css('font-size', '16px').css('line-height', '1.5')
+                            .prepend(
+                                '<style>' +
+                                'div.row { display: flex; justify-content: space-between; }' +
+                                'div.row div { flex: 1; text-align: center; }' +
+                                '</style>'
+                            );
+                    }
+                },
+                {
+                    extend: 'copy',
+                    className: 'btn-primary',
+                    title: 'BỆNH VIỆN CHẤN THƯƠNG CHỈNH HÌNH'
+                },
+                {
+                    text: 'Y Cụ Đã Sữ Dụng Dưới 60%',
+                    className: 'btn btn-danger',
+                    action: function (e, dt, node, config) {
+                        $.fn.dataTable.ext.search.push(
+                            function (settings, data, dataIndex) {
+                                var percentStr = data[4].replace('%', '');
+                                var percentValue = parseFloat(percentStr) || 0;
+                                return percentValue < 60;
+                            }
+                        );
+                        table.draw();
+                        $.fn.dataTable.ext.search.pop();
+                    }
+                },
+                {
+                    text: 'Cập Nhập Lại Dữ Liệu',
+                    className: 'btn btn-warning',
+                    action: function (e, dt, node, config) {
+                        showLoading(true);
+
+                        setInterval(function () {
+                            window.location.reload();
+                        }, 3000);
+                    }
+                }
+            ],
+        });
+
+        function filterTable() {
+            $.fn.dataTable.ext.search.push(
+                function (settings, data, dataIndex) {
+                    var percentStr = data[4].replace('%', '');
+                    var percentValue = parseFloat(percentStr) || 0;
+                    return percentValue < 60;
+                }
+            );
+            table.draw();
+            $.fn.dataTable.ext.search.pop();
+        }
+
+        // Toggle filter
+        $('#toggleFilter').change(function () {
+            if ($(this).is(':checked')) {
+                filterTable();
+            } else {
+                table.draw();
+            }
+        });
+
+        $('#viewBSPTByGroup').change(function () {
+            showLoading(true);
+            if (this.checked) {
+                window.location = "dsycton";
+            } else {
+                window.location = "dsycton?group=1";
+            }
+        });
+    });
+</script>

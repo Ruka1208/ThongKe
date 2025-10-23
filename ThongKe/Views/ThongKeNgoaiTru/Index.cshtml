@@ -1,0 +1,383 @@
+﻿@{
+    ViewData["Title"] = "Thống Kê Ngoại Trú";
+}
+
+<style>
+    .pagination {
+        display: flex;
+        justify-content: center;
+        list-style-type: none;
+        padding: 0;
+    }
+
+        .pagination li {
+            margin: 0 5px;
+            font-size: 18px;
+        }
+
+        .pagination a {
+            text-decoration: none;
+            color: #007bff;
+            cursor: pointer;
+        }
+</style>
+
+<div class="content-wrapper">
+    <section class="content">
+        <div class="container-fluid mt-3">
+            <div class="card card-success">
+                <div class="card-header">
+                    <h3 class="card-title">THỐNG KÊ NGOẠI TRÚ THEO THỜI GIAN THỰC</h3>
+                    <div class="card-tools">
+                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <section class="col-lg-12 connectedSortable">
+                        <div class="row">
+                            <!-- Bar Chart Card -->
+                            <div class="col-lg-8">
+                                <div class="card card-success">
+                                    <div class="card-header">
+                                        <h3 class="card-title">THỐNG KÊ CHUNG</h3>
+                                        <div class="card-tools">
+                                            <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                                <i class="fas fa-minus"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-tool" data-card-widget="remove">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="chartContainer1">
+                                            <canvas id="pieChart1" width="400" height="400"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Pie Chart Card -->
+                            <div class="col-lg-4">
+                                <div class="card card-success">
+                                    <div class="card-header">
+                                        <h3 class="card-title">THỐNG KÊ CHUNG</h3>
+                                        <div class="card-tools">
+                                            <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                                <i class="fas fa-minus"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-tool" data-card-widget="remove">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="chartContainer2">
+                                            <canvas id="pieChart2" width="400" height="400"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section>
+                        <div class="col-lg-12 connectedSortable ">
+                            <div class="card card-success">
+                                <div class="card-header ui-sortable-handle" style="cursor: move;">
+                                    <h3 class="card-title">THỐNG KÊ THEO PHÒNG KHÁM</h3>
+                                    <div class="card-tools">
+                                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                        <button type="button" class="btn btn-tool" data-card-widget="fullscreen">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div id="barChart1Container" class="chart" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;">
+                                        <canvas id="barChart1"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <section class="col-lg-12 connectedSortable">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="card card-success">
+                            <div class="card-header">
+                                <h3 class="card-title">TOA THUỐC CÓ TỔNG TIỀN CAO NHẤT</h3>
+
+                                <div class="card-tools">
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="remove">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body table-responsive">
+                                <table id="example2" class="table table-hover text-nowrap">
+                                    <thead>
+                                        <tr>
+                                            <th>Bác Sĩ</th>
+                                            <th>Bệnh Nhân</th>
+                                            <th>Tổng Tiền</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="TongTienCaoNhat">
+                                    </tbody>
+                                </table>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="card card-success">
+                            <div class="card-header">
+                                <h3 class="card-title">TOA THUỐC TRÊN NĂM MÓN</h3>
+                                <div class="card-tools">
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="remove">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body table-responsive">
+                                <table id="tblHon5LoaiThuoc" class="table table-hover text-nowrap">
+                                    <thead>
+                                        <tr>
+                                            <th>Bác sĩ</th>
+                                            <th>Bệnh nhân</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="NamLoaiThuoc">
+                                    </tbody>
+                                </table>
+                                <ul id="pagination" class="pagination"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="col-lg-12 connectedSortable">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="card card-success">
+                            <div class="card-header">
+                                <h3 class="card-title">TOP 10 SỐ LƯỢNG THUỐC KÊ (BẢO HIỂM)</h3>
+
+                                <div class="card-tools">
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="remove">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body t nable-responsive">
+                                <table id="example2" class="table table-hover ">
+                                    <thead>
+                                        <tr>
+                                            <th>Thuốc</th>
+                                            <th>Số Lượng</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="ThuocKeBH">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="card card-success">
+                            <div class="card-header">
+                                <h3 class="card-title">TOP 10 SỐ LƯỢNG THUỐC KÊ (THU PHÍ)</h3>
+
+                                <div class="card-tools">
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="remove">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body table-responsive ">
+                                <table id="example2" class="table table-hover ">
+                                    <thead>
+                                        <tr>
+                                            <th>Thuốc</th>
+                                            <th>Số Lượng</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="ThuocKeTP">
+                                    </tbody>
+                                </table>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+            <section class="col-lg-12 connectedSortable">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="card card-success">
+                            <div class="card-header">
+                                <h3 class="card-title">TOP 10 SỐ LƯỢT KÊ (BH)</h3>
+
+                                <div class="card-tools">
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="remove">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body table-responsive">
+                                <table id="example2" class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Thuốc</th>
+                                            <th>Số Lượt</th>
+                                            <th>Tỷ Lệ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="LuotKeBH">
+                                    </tbody>
+                                </table>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="card card-success">
+                            <div class="card-header">
+                                <h3 class="card-title">TOP 10 SỐ LƯỢT KÊ (THU PHÍ)</h3>
+
+                                <div class="card-tools">
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="remove">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body table-responsive ">
+                                <table id="example2" class="table table-hover ">
+                                    <thead>
+                                        <tr>
+                                            <th>Thuốc</th>
+                                            <th>Số Lượt</th>
+                                            <th>Tỷ Lệ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="LuotKeTP">
+                                    </tbody>
+                                </table>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="col-lg-12 connectedSortable ">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="card card-success">
+                            <div class="card-header">
+                                <h3 class="card-title">TOP 10 BÁC SĨ KÊ TOA NHIỀU NHẤT</h3>
+
+                                <div class="card-tools">
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="remove">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body table-responsive ">
+                                <table id="example2" class="table table-hover text-nowrap">
+                                    <thead>
+                                        <tr>
+                                            <th>Bác Sĩ</th>
+                                            <th>Tổng Toa</th>
+                                            <th>Tổng TP</th>
+                                            <th>Tổng BH</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="ToaNhieuNhat">
+                                    </tbody>
+                                </table>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="card card-success">
+                            <div class="card-header">
+                                <h3 class="card-title">TOP 10 ICD</h3>
+                                <div class="card-tools">
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-tool" data-card-widget="remove">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                           <div class="card-body table-responsive ">
+                                <table id="example2" class="table table-hover text-nowrap">
+                                    <thead>
+                                        <tr>
+                                            <th>Mã ICD</th>
+                                            <th>Chẩn Đoán</th>
+                                            <th>Số Lượng</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="ICD">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>     
+                </div>
+            </section>
+        </div>
+    </section>
+</div>
+
+<script src="~/plugins/jquery/jquery.min.js"></script>
+<script src="~/plugins/jquery-ui/jquery-ui.min.js"></script>
+<script src="~/plugins/chart.js/Chart.min.js"></script>
+<script src="~/plugins/chart.js/Chart.bundle.min.js"></script>
+<script src="~/plugins/chart.js/chartjs-plugin-labels.js"></script>
+<script src="~/plugins/datatables/jquery.dataTables.min.js"></script>
+<script src="~/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js"></script>
+<script src="~/plugins/datatables-responsive/js/dataTables.responsive.min.js"></script>
+<script src="~/js/NgoaiTruAPI.js"></script>
+
+

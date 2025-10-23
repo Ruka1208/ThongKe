@@ -1,0 +1,586 @@
+﻿<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<!-- SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- jQuery -->
+<script src="~/plugins/jquery/jquery.min.js"></script>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+
+<style>
+    body {
+        background-color: #f8f9fa;
+        font-family: "Segoe UI", sans-serif;
+    }
+    /* Fullscreen khi maximize */
+    .fullscreen-card {
+        position: fixed !important;
+        top: 0;
+        left: 0;
+        width: 100vw !important;
+        height: 100vh !important;
+        z-index: 2000;
+        background: #fff !important;
+        overflow: auto;
+    }
+    /* ================= CARD & LAYOUT ================= */
+    .card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+    }
+
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+    .card-header {
+        border-top-left-radius: 15px !important;
+        border-top-right-radius: 15px !important;
+    }
+
+    .card-body {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .chart-container {
+        position: relative;
+        flex-grow: 1;
+        min-height: 300px; /* co giãn hợp lý */
+    }
+
+    /* ================= FILTER ================= */
+    .filter-card {
+        background: #fff;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        margin-bottom: 1.5rem;
+    }
+
+    /* ================= KPI ================= */
+    .kpi-card {
+        background: #ffffff;
+        border-radius: 10px;
+        padding: 12px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        transition: all 0.3s;
+    }
+
+        .kpi-card:hover {
+            transform: translateY(-2px);
+        }
+
+    .kpi-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        margin-bottom: 6px;
+        font-size: 1.2rem;
+    }
+
+    .kpi-text {
+        font-size: 0.9rem;
+        color: #6c757d;
+        margin-bottom: 4px;
+    }
+
+    .kpi-value {
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: #212529;
+    }
+
+    /* ================= BUTTON ================= */
+    .btn-custom {
+        background-color: #0d6efd;
+        color: #fff;
+        font-weight: 600;
+        border-radius: 10px;
+        padding: 10px 20px;
+    }
+
+    .btn-refresh {
+        background-color: #198754;
+        color: #fff;
+        font-weight: 600;
+        border-radius: 10px;
+        padding: 10px 20px;
+    }
+
+    .btn-success {
+        border-radius: 10px;
+        font-weight: 600;
+    }
+
+    canvas {
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    .fullscreen-card .card-body {
+        padding: 1.5rem;
+    }
+
+    .fullscreen-card .chart-container {
+        height: 80vh !important;
+    }
+
+</style>
+
+<div class="content-wrapper py-4">
+    <div class="container-fluid">
+
+        <!-- Bộ lọc -->
+        <div class="filter-card">
+            <div class="d-flex align-items-center mb-3">
+                <i class="bi bi-funnel-fill text-success fs-4 me-2"></i>
+                <h5 class="fw-bold mb-0 text-success">Bộ lọc thống kê toa thuốc</h5>
+            </div>
+
+            <form id="filterForm" class="row g-3 align-items-end">
+                <div class="col-md-3">
+                    <label for="tuNgay" class="form-label fw-semibold">Từ ngày</label>
+                    <input type="date" id="tuNgay" class="form-control shadow-sm">
+                </div>
+                <div class="col-md-3">
+                    <label for="denNgay" class="form-label fw-semibold">Đến ngày</label>
+                    <input type="date" id="denNgay" class="form-control shadow-sm">
+                </div>
+@*                 <div class="col-md-3">
+                    <label for="phongKham" class="form-label fw-semibold">Phòng khám</label>
+                    <select id="phongKham" class="form-select shadow-sm">
+                        <option value="">-- Tất cả --</option>
+                    </select>
+                </div> *@
+                <div class="col-md-3 text-end">
+                    <button type="submit" class="btn btn-custom"><i class="bi bi-search"></i> Thống kê</button>
+                  @*   <button type="button" id="btnRefresh" class="btn btn-refresh ms-2"><i class="bi bi-arrow-clockwise"></i> Làm mới</button>
+                    <button type="button" id="btnExportExcel" class="btn btn-success ms-2"><i class="bi bi-file-earmark-excel"></i> Xuất Excel</button> *@
+                </div>
+            </form>
+        </div>
+        <!-- Khu vực hiển thị biểu đồ -->
+        <div id="card"></div>
+
+    </div>
+</div>
+<!-- Modal chi tiết toa thuốc -->
+<div class="modal fade" id="modalToaThuoc" tabindex="-1" aria-labelledby="modalToaThuocLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title" id="modalToaThuocLabel">
+                    <i class="bi bi-capsule me-2"></i>Chi tiết toa thuốc -
+                    <span id="modalTenPhongKham"></span>
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <!-- 🔍 Bộ lọc -->
+                <div class="row g-3 align-items-center mb-3">
+                    <div class="col-md-4">
+                        <label for="filterBacSi" class="form-label fw-semibold text-success">
+                            <i class="bi bi-person-badge"></i> Lọc theo bác sĩ
+                        </label>
+                        <input type="text" id="filterBacSi" class="form-control shadow-sm" placeholder="Nhập tên bác sĩ...">
+                    </div>
+                </div>
+
+                <!-- 📋 Bảng chi tiết toa thuốc -->
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle text-center" id="tblToaThuocChiTiet">
+                        <thead class="table-success">
+                            <tr>
+                                <th>#</th>
+                                <th>Tên phòng khám</th>
+                                <th>Tên bác sĩ</th>
+                                <th>Tên bệnh nhân</th>
+                                <th>Chức năng</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="4" class="text-muted">Chưa có dữ liệu...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle"></i> Đóng
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    // Gọi hàm này khi bạn đã load danh sách toa thuốc vào bảng
+    $(document).ready(function () {
+        $("#filterBacSi").on("keyup", function () {
+            const keyword = $(this).val().toLowerCase().trim();
+            $("#tblToaThuocChiTiet tbody tr").each(function () {
+                const tenBacSi = $(this).find("td:nth-child(3)").text().toLowerCase();
+                $(this).toggle(tenBacSi.includes(keyword));
+            });
+        });
+
+    });
+
+    // Gợi ý cách gọi khi load modal
+    function showModalToaThuoc(tenPhongKham, danhSach) {
+        $("#modalTenPhongKham").text(tenPhongKham);
+
+        const tbody = $("#tblToaThuocChiTiet tbody").empty();
+
+        if (!danhSach || danhSach.length === 0) {
+            tbody.append(`<tr><td colspan="4" class="text-muted">Không có dữ liệu...</td></tr>`);
+        } else {
+            danhSach.forEach((item, index) => {
+                tbody.append(`
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${item.tenBacSi}</td>
+                        <td>${item.holot} ${item.ten}</td>
+                        <td>
+                            <button class="btn btn-sm btn-success">
+                                <i class="bi bi-file-earmark-medical"></i> Xem toa
+                            </button>
+                        </td>
+                    </tr>
+                `);
+            });
+        }
+
+        const modal = new bootstrap.Modal(document.getElementById('modalToaThuoc'));
+        modal.show();
+
+        // Kích hoạt bộ lọc
+        filterToaThuocTheoBacSi();
+    }
+
+
+
+    $(document).ready(function () {
+        let chartInstances = [];
+        let intervalPK = null;
+
+        function loadDanhSachPK() {
+            $.getJSON("/api/NgoaiTruApi/DanhSachPK", function (res) {
+                if (res.success) {
+                    const select = $("#phongKham").empty().append('<option value="">-- Tất cả --</option>');
+                    res.data.forEach(pk =>
+                        select.append(`<option value="${pk.idPhongKham}">${pk.tenphongkham}</option>`)
+                    );
+                    if (res.data.length > 0)
+                        $("#phongKham").val(Math.min(...res.data.map(x => x.idPhongKham)));
+                }
+            });
+        }
+
+        function setDefaultDates() {
+            const today = new Date().toISOString().split('T')[0];
+            $("#tuNgay, #denNgay").val(today);
+        }
+
+        function renderCharts(data) {
+            $("#card").empty();
+            chartInstances.forEach(c => c.destroy());
+            chartInstances = [];
+
+            let rowHtml = '<div class="row g-4">';
+            data.forEach((pk, index) => {
+                const chartId = `chart_${index}`;
+                const tongBenhNhan = pk.tongCoToaThuoc + pk.tongKhongCoToaThuoc;
+
+                rowHtml += `
+                <div class="col-md-6">
+                    <div class="card  w-100" >
+                        <div class="card-header bg-success text-white fw-bold d-flex justify-content-between align-items-center">
+                            <div><i class="bi bi-bar-chart-fill me-2"></i>${pk.tenPhongKham}</div>
+                            <div class="card-tools">
+                                <button type="button" class="btn btn-light btn-sm me-2 btn-view-ct"
+                                    data-id="${pk.idPhongKham}"
+                                    data-ten="${pk.tenPhongKham}">
+                                    <i class="bi bi-eye"></i> Chi tiết
+                                </button>
+
+                                <button type="button" class="btn btn-tool text-white" data-card-widget="collapse">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <button type="button" class="btn btn-tool text-white" data-card-widget="maximize">
+                                    <i class="fas fa-expand"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="row text-center g-2">
+                                <div class="col-6 col-md-3">
+                                    <div class="kpi-card">
+                                        <div class="kpi-icon bg-primary"><i class="bi bi-person-fill"></i></div>
+                                        <div class="kpi-text">Tổng BN</div>
+                                        <div class="kpi-value">${tongBenhNhan}</div>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <div class="kpi-card">
+                                        <div class="kpi-icon bg-success"><i class="bi bi-capsule"></i></div>
+                                        <div class="kpi-text">Có toa</div>
+                                        <div class="kpi-value">${pk.tongCoToaThuoc}</div>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <div class="kpi-card">
+                                        <div class="kpi-icon bg-danger"><i class="bi bi-heart-pulse"></i></div>
+                                        <div class="kpi-text">Không toa</div>
+                                        <div class="kpi-value">${pk.tongKhongCoToaThuoc}</div>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <div class="kpi-card">
+                                        <div class="kpi-icon bg-info"><i class="bi bi-person-badge"></i></div>
+                                        <div class="kpi-text">Bác sĩ</div>
+                                        <div class="kpi-value">${pk.danhSach.length}</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="chart-container mt-2" style="height:300px">
+                                <canvas id="${chartId}"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            });
+
+                // 🧩 Hàm mở modal chi tiết toa thuốc theo phòng khám
+            $(document).on("click", ".btn-view-ct", function () {
+                const $btn = $(this);
+                $btn.prop("disabled", true).html('<i class="bi bi-hourglass-split"></i> Đang tải...');
+
+                const idPhongKham = $btn.data("id");
+                const tenPhongKham = $btn.data("ten");
+                const tuNgay = $("#tuNgay").val();
+                const denNgay = $("#denNgay").val();
+
+                $("#modalTenPhongKham").text(tenPhongKham);
+                const tbody = $("#tblToaThuocChiTiet tbody")
+                    .empty()
+                    .append(`<tr><td colspan="6">Đang tải dữ liệu...</td></tr>`);
+
+                $.getJSON(`/api/NgoaiTruApi/ToaThuocChiTiet?tuNgay=${tuNgay}&denNgay=${denNgay}&IDPhongKham=${idPhongKham}`)
+                    .done(function (res) {
+                        tbody.empty();
+
+                        if (!res || res.length === 0) {
+                            tbody.append(`<tr><td colspan="6" class="text-muted">Không có dữ liệu</td></tr>`);
+                            return;
+                        }
+
+                        const filtered = res.filter(x => x.tenPhongKham === tenPhongKham);
+                        if (filtered.length === 0) {
+                            tbody.append(`<tr><td colspan="6" class="text-muted">Không có dữ liệu cho phòng khám này</td></tr>`);
+                            return;
+                        }
+
+                        filtered.forEach((item, index) => {
+                            tbody.append(`
+                                <tr>
+                                    <td>${index + 1}</td>
+                                    <td>${item.tenPhongKham || '-'}</td>
+                                    <td>${item.tenBacSi || '-'}</td>
+                                    <td>${item.holot || ''} ${item.ten || ''}</td>
+                                    <td>
+                                        <button
+                                            type="button"
+                                            class="btn btn-success btn-sm btn-xem-toa"
+                                            data-idtoathuoc="${item.idToaThuoc}">
+                                            <i class="bi bi-file-earmark-medical"></i> Xem toa
+                                        </button>
+                                    </td>
+                                </tr>
+                            `);
+                        });
+                    })
+                    .always(function () {
+                        $btn.prop("disabled", false).html('<i class="bi bi-eye"></i> Chi tiết');
+                    });
+
+                const modal = new bootstrap.Modal(document.getElementById('modalToaThuoc'));
+                modal.show();
+            });
+
+            // 🧩 Bắt sự kiện bấm "Xem toa" trong bảng chi tiết
+            $(document).on("click", ".btn-xem-toa", function () {
+                const idToaThuoc = $(this).data("idtoathuoc");
+                if (!idToaThuoc || idToaThuoc === 0) {
+                    Swal.fire({
+                        icon: 'info',
+                        title: 'Không có toa thuốc',
+                        text: 'Bệnh nhân này chưa có toa thuốc.',
+                    });
+                    return;
+                }
+
+                fetchIdLuuTruKySo(idToaThuoc);
+            });
+
+            rowHtml += "</div>";
+            $("#card").append(rowHtml);
+
+            // Vẽ biểu đồ
+            data.forEach((pk, i) => {
+                const ctx = document.getElementById(`chart_${i}`).getContext("2d");
+                const labels = pk.danhSach.map(x => x.tenBacSi);
+                const values = pk.danhSach.map(x => x.soLuongToaThuoc);
+
+                const chart = new Chart(ctx, {
+                    type: "bar",
+                    data: {
+                        labels,
+                        datasets: [{
+                            label: "Số lượng toa thuốc",
+                            data: values,
+                            backgroundColor: "#198754",
+                            borderRadius: 5
+                        }]
+                    },
+                    options: {
+                        indexAxis: "y",
+                        maintainAspectRatio: false,
+                        responsive: true,
+                        scales: {
+                            x: { beginAtZero: true, ticks: { precision: 0 } },
+                            y: { ticks: { font: { size: 11 } } }
+                        },
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: { callbacks: { label: ctx => `${ctx.parsed.x} toa thuốc` } }
+                        }
+                    }
+                });
+
+                chartInstances.push(chart);
+            });
+
+            // === Sự kiện collapse ===
+            $('[data-card-widget="collapse"]').off("click").on("click", function () {
+                const $body = $(this).closest(".card").find(".card-body");
+                const $icon = $(this).find("i");
+                $body.slideToggle(300);
+                $icon.toggleClass("fa-minus fa-plus");
+            });
+
+            // === Sự kiện maximize ===
+            $('[data-card-widget="maximize"]').off("click").on("click", function () {
+                const $card = $(this).closest(".card");
+                const $icon = $(this).find("i");
+
+                $card.toggleClass("fullscreen-card");
+                $icon.toggleClass("fa-expand fa-compress");
+
+                // ⚡ Resize biểu đồ sau khi animation xong
+                setTimeout(() => {
+                    chartInstances.forEach(c => c.resize());
+                }, 350);
+            });
+        }
+
+        function loadBacSiToaThuoc() {
+            const tuNgay = $("#tuNgay").val();
+            const denNgay = $("#denNgay").val();
+            const idPhongKham = $("#phongKham").val() || "";
+            if (!tuNgay || !denNgay) return;
+
+            $.getJSON(`/api/NgoaiTruApi/ToaThuoc?tuNgay=${tuNgay}&denNgay=${denNgay}&IDPhongKham=${idPhongKham}`, function (res) {
+                if (!res || !Array.isArray(res) || res.length === 0) {
+                    Swal.fire({ icon: "info", title: "Không có dữ liệu", text: "Không có toa thuốc trong khoảng thời gian này." });
+                    $("#card").empty();
+                    return;
+                }
+                renderCharts(res);
+            });
+        }
+
+        // 🧩 Hàm lấy idLuuTruKySo và mở toa thuốc
+        function fetchIdLuuTruKySo(idToaThuoc) {
+            $.ajax({
+                url: `/api/NgoaiTruApi/ToaThuoc/${idToaThuoc}`,
+                method: 'GET',
+                success: function (data) {
+                    if (!data || data.length === 0) {
+                        Swal.fire({
+                            icon: 'info',
+                            title: 'Không có dữ liệu toa thuốc',
+                            text: 'Không tìm thấy toa thuốc tương ứng.',
+                        });
+                        return;
+                    }
+
+                    data.forEach(item => {
+                        let wcfToaThuocUrl = "";
+                        if (item.idLuuTruKySo && item.idLuuTruKySo !== 0) {
+                            // ✅ Có ký
+                            wcfToaThuocUrl = `/api/NgoaiTruApi/wcfToaThuoc/${item.idLuuTruKySo}`;
+                        } else {
+                            // ⚠️ Chưa ký
+                            wcfToaThuocUrl = `/api/NgoaiTruApi/wcfToaThuocChuaKy/MaHoSo=${item.maHoSo}&IDHOSOKHAMBENH=${item.idHoSoKhamBenh}&IDTOATHUOC=${item.idToaThuoc}`;
+                        }
+                        window.open(wcfToaThuocUrl, "_blank");
+                        console.log("Mở:", wcfToaThuocUrl);
+                    });
+                },
+                error: function (error) {
+                    console.error("Lỗi khi gọi API ToaThuoc:", error);
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Lỗi tải toa thuốc',
+                        text: 'Không thể lấy thông tin toa thuốc. Vui lòng thử lại.',
+                    });
+                }
+            });
+        }
+
+        $("#filterForm").on("submit", e => {
+            e.preventDefault();
+            loadBacSiToaThuoc();
+            // loadToaThuocChiTiet();
+        });
+
+        setDefaultDates();
+        loadDanhSachPK();
+        // Gọi API lần đầu
+        setTimeout(() => {
+            loadBacSiToaThuoc();
+            // loadToaThuocChiTiet();
+        }, 500);
+
+        // 🔁 Cập nhật lại biểu đồ mỗi 30 giây
+        setInterval(() => {
+            loadBacSiToaThuoc();
+            // loadToaThuocChiTiet();
+        }, 30000);
+    });
+</script>

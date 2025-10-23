@@ -1,0 +1,94 @@
+﻿@{
+    ViewData["Title"] = "Thống Kê Nội Trú";
+}
+
+<div class="content-wrapper">
+    <div class="container-fluid mt-3">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card card-success">
+                <div class="card-header">
+                    <h5 class="card-title">@ViewData["Title"]</h5>
+
+                    <div class="card-tools">
+                        <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <button type="button" class="btn btn-tool" data-card-widget="maximize">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <!-- /.card-header -->
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-2">
+                            <p class="text-center">
+                                <strong>TRONG NGÀY</strong>
+                            </p>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div id="logThongKeNoiTru">
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- /.progress-group -->
+                            <!-- /.progress-group -->
+                        </div>
+                        <div class="col-md-10">
+
+                            <div class="col-md-12">
+                                <p class="text-center">
+                                    <strong>TÌNH HÌNH PHẪU THUẬT TRONG 7 Ngày Gần Nhất</strong>
+                                </p>
+
+                                <div class="chart" id="barChart2Container">
+                                    <div class="chartjs-size-monitor"><div class="chartjs-size-monitor-expand"><div class=""></div></div><div class="chartjs-size-monitor-shrink"><div class=""></div></div></div>
+                                    <!-- Sales Chart Canvas -->
+                                    <canvas id="barChart2" height="161" style="height: 180px; display: block; width: 236px;" width="212" class="chartjs-render-monitor"></canvas>
+                                </div>
+                                <!-- /.chart-responsive -->
+                            </div>
+                            <div class="col-md-12">
+                                <p class="text-center">
+                                    <strong>SỐ CA ĐANG ĐIỀU TRỊ NỘI TRÚ</strong>
+                                </p>
+
+                                <div class="chart" id="barChart3Container">
+                                    <div class="chartjs-size-monitor"><div class="chartjs-size-monitor-expand"><div class=""></div></div><div class="chartjs-size-monitor-shrink"><div class=""></div></div></div>
+                                    <!-- Sales Chart Canvas -->
+                                    <canvas id="barChart3" height="161" style="height: 180px; display: block; width: 236px;" width="212" class="chartjs-render-monitor"></canvas>
+                                </div>
+                                <!-- /.chart-responsive -->
+                            </div>
+                        </div>
+                        <!-- /.col -->
+                        <!-- /.col -->
+                    </div>
+                    <!-- /.row -->
+                </div>
+                <!-- ./card-body -->
+                <!-- /.card-footer -->
+            </div>
+            <!-- /.card -->
+        </div>
+        <!-- /.col -->
+    </div>
+    </div>
+</div>
+
+<script src="~/plugins/jquery/jquery.min.js"></script>
+<script src="~/plugins/jquery-ui/jquery-ui.min.js"></script>
+<!-- Tải Chart.js trước -->
+<script src="~/plugins/chart.js/Chart.min.js"></script>
+
+<script src="~/plugins/chart.js/Chart.bundle.min.js"></script>
+
+<!-- Sau đó mới tải chartjs-plugin-labels -->
+<script src="~/plugins/chart.js/chartjs-plugin-labels.js"></script>
+<script src="~/js/NoiTruApi.js"></script>
+
+
+

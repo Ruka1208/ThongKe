@@ -1,0 +1,390 @@
+﻿.overlay {
+    display: none;
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: rgba(255,255,255,.7);
+    z-index: 9999;
+}
+/*loading animation https://icons8.com/cssload/en/spinners/2 */
+.cssload-fond {
+    position: relative;
+    margin: auto;
+    top: 45%;
+}
+
+.cssload-container-general {
+    animation: cssload-animball_two 1.15s infinite;
+    -o-animation: cssload-animball_two 1.15s infinite;
+    -ms-animation: cssload-animball_two 1.15s infinite;
+    -webkit-animation: cssload-animball_two 1.15s infinite;
+    -moz-animation: cssload-animball_two 1.15s infinite;
+    width: 43px;
+    height: 43px;
+}
+
+.cssload-internal {
+    width: 43px;
+    height: 43px;
+    position: absolute;
+}
+
+.cssload-ballcolor {
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+}
+
+.cssload-ball_1, .cssload-ball_2, .cssload-ball_3, .cssload-ball_4 {
+    position: absolute;
+    animation: cssload-animball_one 1.15s infinite ease;
+    -o-animation: cssload-animball_one 1.15s infinite ease;
+    -ms-animation: cssload-animball_one 1.15s infinite ease;
+    -webkit-animation: cssload-animball_one 1.15s infinite ease;
+    -moz-animation: cssload-animball_one 1.15s infinite ease;
+}
+
+.cssload-ball_1 {
+    background-color: rgb(203,32,37);
+    top: 0;
+    left: 0;
+}
+
+.cssload-ball_2 {
+    background-color: rgb(248,179,52);
+    top: 0;
+    left: 23px;
+}
+
+.cssload-ball_3 {
+    background-color: rgb(0,160,150);
+    top: 23px;
+    left: 0;
+}
+
+.cssload-ball_4 {
+    background-color: rgb(151,191,13);
+    top: 23px;
+    left: 23px;
+}
+
+
+
+
+
+@keyframes cssload-animball_one {
+    0% {
+        position: absolute;
+    }
+
+    50% {
+        top: 12px;
+        left: 12px;
+        position: absolute;
+        opacity: 0.5;
+    }
+
+    100% {
+        position: absolute;
+    }
+}
+
+@-o-keyframes cssload-animball_one {
+    0% {
+        position: absolute;
+    }
+
+    50% {
+        top: 12px;
+        left: 12px;
+        position: absolute;
+        opacity: 0.5;
+    }
+
+    100% {
+        position: absolute;
+    }
+}
+
+@-ms-keyframes cssload-animball_one {
+    0% {
+        position: absolute;
+    }
+
+    50% {
+        top: 12px;
+        left: 12px;
+        position: absolute;
+        opacity: 0.5;
+    }
+
+    100% {
+        position: absolute;
+    }
+}
+
+@-webkit-keyframes cssload-animball_one {
+    0% {
+        position: absolute;
+    }
+
+    50% {
+        top: 12px;
+        left: 12px;
+        position: absolute;
+        opacity: 0.5;
+    }
+
+    100% {
+        position: absolute;
+    }
+}
+
+@-moz-keyframes cssload-animball_one {
+    0% {
+        position: absolute;
+    }
+
+    50% {
+        top: 12px;
+        left: 12px;
+        position: absolute;
+        opacity: 0.5;
+    }
+
+    100% {
+        position: absolute;
+    }
+}
+
+@keyframes cssload-animball_two {
+    0% {
+        transform: rotate(0deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(360deg) scale(1.3);
+    }
+
+    100% {
+        transform: rotate(720deg) scale(1);
+    }
+}
+
+@-o-keyframes cssload-animball_two {
+    0% {
+        -o-transform: rotate(0deg) scale(1);
+    }
+
+    50% {
+        -o-transform: rotate(360deg) scale(1.3);
+    }
+
+    100% {
+        -o-transform: rotate(720deg) scale(1);
+    }
+}
+
+@-ms-keyframes cssload-animball_two {
+    0% {
+        -ms-transform: rotate(0deg) scale(1);
+    }
+
+    50% {
+        -ms-transform: rotate(360deg) scale(1.3);
+    }
+
+    100% {
+        -ms-transform: rotate(720deg) scale(1);
+    }
+}
+
+@-webkit-keyframes cssload-animball_two {
+    0% {
+        -webkit-transform: rotate(0deg) scale(1);
+    }
+
+    50% {
+        -webkit-transform: rotate(360deg) scale(1.3);
+    }
+
+    100% {
+        -webkit-transform: rotate(720deg) scale(1);
+    }
+}
+
+@-moz-keyframes cssload-animball_two {
+    0% {
+        -moz-transform: rotate(0deg) scale(1);
+    }
+
+    50% {
+        -moz-transform: rotate(360deg) scale(1.3);
+    }
+
+    100% {
+        -moz-transform: rotate(720deg) scale(1);
+    }
+}
+/*end loading animation*/
+
+/* The switch - the box around the slider */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+    zoom: 0.8;
+}
+
+    /* Hide default HTML checkbox */
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+/* The slider */
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    -webkit-transition: .4s;
+    transition: .4s;
+}
+
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 26px;
+        width: 26px;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        -webkit-transition: .4s;
+        transition: .4s;
+    }
+
+input:checked + .slider {
+    background-color: #2196F3;
+}
+
+input:focus + .slider {
+    box-shadow: 0 0 1px #2196F3;
+}
+
+input:checked + .slider:before {
+    -webkit-transform: translateX(26px);
+    -ms-transform: translateX(26px);
+    transform: translateX(26px);
+}
+
+/* Rounded sliders */
+.slider.round {
+    border-radius: 34px;
+}
+
+    .slider.round:before {
+        border-radius: 50%;
+    }
+
+.group-view-bspt {
+    display: flex;
+    align-items: center;
+}
+
+    .group-view-bspt p {
+        margin: 0 10px 0 0;
+    }
+
+    .group-view-bspt label {
+        margin: 0;
+    }
+
+:not(.layout-fixed) .main-sidebar {
+    position: fixed;
+}
+
+.card-cyan:not(.card-outline) > .card-header {
+    background: #17a2b8;
+}
+
+.card.bg-gradient-light .bootstrap-datetimepicker-widget table td.active {
+    color: #FFF;
+    background-color: #28a745;
+}
+
+.card.bg-gradient-light .bootstrap-datetimepicker-widget table td.today::before {
+    border-bottom-color: #FFF;
+}
+
+.card.bg-gradient-light .bootstrap-datetimepicker-widget table td.active:hover {
+    background-color: #28a745;
+    color: #FFF;
+    opacity: 0.7;
+}
+
+.DashboardThongke table.dataTable {
+    margin-top: 0 !important;
+}
+
+.tblHon5LoaiThuoc ul.pagination {
+    position: relative;
+    left: -45%;
+    top: -0.3125rem;
+    margin: 0.25rem 0 !important;
+}
+
+.tblHon5LoaiThuoc .page-link {
+    padding: .4rem .75rem;
+}
+
+
+@media (max-width: 480px) {
+    div.dataTables_paginate {
+        zoom: 0.75;
+    }
+
+    table.table-bordered.dataTable tbody th,
+    table.table-bordered.dataTable tbody td,
+    table.dataTable thead > tr > th.sorting_asc,
+    table.dataTable thead > tr > th.sorting_desc,
+    table.dataTable thead > tr > th.sorting,
+    table.dataTable thead > tr > td.sorting_asc,
+    table.dataTable thead > tr > td.sorting_desc,
+    table.dataTable thead > tr > td.sorting,
+    table.table-bordered.dataTable th,
+    table.table-bordered.dataTable td {
+        font-size: 0.85rem;
+    }
+
+    div.dataTables_wrapper div.dataTables_paginate ul.pagination {
+        justify-content: center;
+    }
+
+    .wrapper {
+        max-width: 100%;
+        overflow: hidden;
+    }
+
+    .group-view-bspt {
+        margin-top: 10px;
+    }
+
+    .card-body {
+        padding: .75rem;
+    }
+
+    .dataTables_filter input,
+    .dataTables_length select {
+        font-size: 1rem;
+    }
+}

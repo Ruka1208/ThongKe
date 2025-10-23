@@ -1,0 +1,191 @@
+﻿@{
+    List<BSPT> listBSPT = ViewBag.listBSPT;
+    string groupActive = "checked";
+    if (ViewBag.group == "1")
+    {
+        groupActive = "";
+    }
+}
+
+<link rel="stylesheet" href="~/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
+<link rel="stylesheet" href="~/plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
+
+<script>
+    function showLoading(flag) {
+        var cOverlay = document.getElementsByClassName("overlay");
+        if (cOverlay.length > 0) {
+            if (flag) {
+                cOverlay[0].style.display = "block";
+                document.body.style.overflow = 'hidden';
+            } else {
+                setTimeout(function () {
+                    cOverlay[0].style.display = "none";
+                    document.body.style.overflow = 'initial';
+                }, 100);
+            }
+        }
+    }
+
+    showLoading(true);
+</script>
+
+<div class="content-wrapper">
+    <div class="content mt-3">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-12">
+                    <section class="content-header">
+                        <div class="container-fluid">
+                            <div class="row mb-2">
+                                <div class="col-sm-6">
+                                    <h1>Danh Sách Sử Dụng Y Cụ</h1>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="group-view-bspt float-sm-right">
+                                        <p>Xem Theo Nhóm</p>
+                                        <!-- Rounded switch -->
+                                        <label class="switch">
+                                            <input id="viewBSPTByGroup" type="checkbox" @groupActive>
+                                            <span class="slider round"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div><!-- /.container-fluid -->
+                    </section>
+                    <div class="card">
+                        <!-- /.card-header -->
+                        <div class="card-body">
+                            <table id="tableData01" class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Tên Nhóm</th>
+                                        <th>Tên</th>
+                                        <th>Tên HSX</th>
+                                        <th>Mã Y cụ</th>
+                                        <th>SL</th>
+                                        <th>Giá</th>
+                                        <th>Tổng</th>
+                                        <th>Tháng/Năm</th>
+                                        <th>Mã NV</th>
+                                        <th>Tên BS</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (listBSPT != null)
+                                    {
+                                        @foreach (BSPT bspt in listBSPT)
+                                        {
+                                            <tr>
+                                                <td>@bspt.TenNhomThongKe</td>
+                                                <td>@bspt.TenYDungcu</td>
+                                                <td>@bspt.TenHangSX</td>
+                                                <td>@bspt.MaYDungCu</td>
+                                                <td>@bspt.SoLuong</td>
+                                                <td>@bspt.DonGia</td>
+                                                <td>@bspt.TongTien</td>
+                                                <td>@bspt.Thang/@bspt.Nam</td>
+                                                <td>@bspt.MaBacSiPhauThuat</td>
+                                                <td>@bspt.HoTen</td>
+                                            </tr>
+                                        }
+                                    }
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th>Tên Nhóm</th>
+                                        <th>Tên</th>
+                                        <th>Tên HSX</th>
+                                        <th>Mã Y cụ</th>
+                                        <th>SL</th>
+                                        <th>Giá</th>
+                                        <th>Tổng</th>
+                                        <th>Tháng/Năm</th>
+                                        <th>Mã NV</th>
+                                        <th>Tên BS</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                        <!-- /.card-body -->
+                    </div>
+                </div>
+            </div>
+        </div><!-- /.container-fluid -->
+    </div>
+</div>
+<!-- /.content -->
+<script src="~/plugins/jquery/jquery.min.js"></script>
+<script src="~/plugins/jquery-ui/jquery-ui.min.js"></script>
+<script src="~/plugins/datatables/jquery.dataTables.min.js"></script>
+<script src="~/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js"></script>
+<script src="~/plugins/datatables-responsive/js/dataTables.responsive.min.js"></script>
+<script src="~/plugins/datatables-responsive/js/responsive.bootstrap4.min.js"></script>
+
+<script>
+    $(function () {
+        $('#tableData01').DataTable({
+            "responsive": true,
+            "columnDefs": [
+                { "responsivePriority": 1, "targets": -1 },
+                { "responsivePriority": 1, "targets": -10 },
+                { "responsivePriority": 1, "targets": -5 }
+            ],
+            "columns": [
+                { "sortable": false },
+                { "sortable": false },
+                { "sortable": false },
+                { "sortable": false },
+                { "sortable": true },
+                { "sortable": true, "render": $.fn.dataTable.render.number(',', '.', 0) },
+                { "sortable": true, "render": $.fn.dataTable.render.number(',', '.', 0) },
+                { "sortable": false },
+                { "sortable": false },
+                { "sortable": false }
+            ],
+            "autoWidth": false,
+            "language": {
+                "decimal": "",
+                "emptyTable": "No data available in table",
+                "info": "Hiển thị _START_ tới _END_ của _TOTAL_ mục",
+                "infoEmpty": "Showing 0 to 0 of 0 entries",
+                "infoFiltered": "(filtered from _MAX_ total entries)",
+                "infoPostFix": "",
+                "thousands": ",",
+                "lengthMenu": "Số lượng mỗi trang _MENU_",
+                "loadingRecords": "Loading...",
+                "processing": "Processing...",
+                "search": "Tìm:",
+                "zeroRecords": "No matching records found",
+                "paginate": {
+                    "first": "Đầu",
+                    "last": "Cuối",
+                    "next": "Tiếp",
+                    "previous": "Trước"
+                },
+                "aria": {
+                    "sortAscending": ": activate to sort column ascending",
+                    "sortDescending": ": activate to sort column descending"
+                }
+            },
+            "fnInitComplete": function () {
+                showLoading(false);
+            },
+            "pagingType": "simple_numbers",
+            "pageLength": 10,
+            "order": [[5, "desc"]]
+        });
+
+        $('#viewBSPTByGroup').change(function () {
+            showLoading(true);
+            if (this.checked) {
+                window.location = "SuDungYCu";
+            } else {
+                window.location = "SuDungYCu?group=1";
+            }
+        });
+    });
+</script>
+
+
+
